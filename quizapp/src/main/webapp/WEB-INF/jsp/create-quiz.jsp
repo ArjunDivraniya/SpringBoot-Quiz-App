@@ -70,25 +70,36 @@
             const qDiv = document.createElement('div');
             qDiv.className = 'card';
             qDiv.style.borderLeft = '6px solid var(--primary-color)';
+            
+            let optionsHtml = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            for (let i = 0; i < 4; i++) {
+                const letter = letters[i];
+                const isChecked = i === 0 ? 'checked' : '';
+                const isCorrectVal = i === 0 ? 'true' : 'false';
+                
+                optionsHtml += `
+                    <div style="display: flex; align-items: center; gap: 12px; background: #F9FAFB; padding: 12px; border-radius: 12px; border: 1px solid #E5E7EB;">
+                        <input type="radio" name="q_radio_\${questionCount}" value="\${i}" \${isChecked} onclick="setCorrect(\${questionCount}, \${i})" style="width: 20px; height: 20px; accent-color: var(--primary-color);">
+                        <input type="hidden" name="questions[\${questionCount}].options[\${i}].isCorrect" id="q\${questionCount}o\${i}" value="\${isCorrectVal}">
+                        <input type="text" name="questions[\${questionCount}].options[\${i}].optionText" class="form-control" placeholder="Option \${letter}" style="background: white; border-width: 1px;" required>
+                    </div>
+                `;
+            }
+
             qDiv.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
-                    <h3 style="margin: 0; font-size: 18px;">Question ${questionCount + 1}</h3>
+                    <h3 style="margin: 0; font-size: 18px;">Question \${questionCount + 1}</h3>
                     <button type="button" class="btn" style="padding: 4px 8px; font-size: 12px; color: var(--error-color);" onclick="this.closest('.card').remove()">Remove</button>
                 </div>
                 <div class="form-group">
                     <label>Question Prompt</label>
-                    <input type="text" name="questions[${questionCount}].questionText" class="form-control" placeholder="Type your question here..." required>
+                    <input type="text" name="questions[\${questionCount}].questionText" class="form-control" placeholder="Type your question here..." required>
                 </div>
                 <div class="form-group">
                     <label style="margin-bottom: 16px;">Options (Select the correct one)</label>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                        ${['A', 'B', 'C', 'D'].map((letter, idx) => `
-                            <div style="display: flex; align-items: center; gap: 12px; background: #F9FAFB; padding: 12px; border-radius: 12px; border: 1px solid #E5E7EB;">
-                                <input type="radio" name="q_radio_${questionCount}" value="${idx}" ${idx === 0 ? 'checked' : ''} onclick="setCorrect(${questionCount}, ${idx})" style="width: 20px; height: 20px; accent-color: var(--primary-color);">
-                                <input type="hidden" name="questions[${questionCount}].options[${idx}].isCorrect" id="q${questionCount}o${idx}" value="${idx === 0 ? 'true' : 'false'}">
-                                <input type="text" name="questions[${questionCount}].options[${idx}].optionText" class="form-control" placeholder="Option ${letter}" style="background: white; border-width: 1px;" required>
-                            </div>
-                        `).join('')}
+                        \${optionsHtml}
                     </div>
                 </div>
             `;
