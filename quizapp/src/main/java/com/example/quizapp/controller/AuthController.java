@@ -10,6 +10,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+
+
 @Controller
 public class AuthController {
 
@@ -30,13 +34,21 @@ public class AuthController {
     public String registerUser(@RequestParam String username, 
                                @RequestParam String password, 
                                @RequestParam Role role, 
+                               HttpServletRequest request,
                                Model model) {
+
         if (userService.findByUsername(username) != null) {
             model.addAttribute("error", "Username already exists!");
             return "register";
         }
         userService.registerUser(username, password, role);
-        return "redirect:/login?success";
+        try {
+            request.login(username, password);
+        } catch (ServletException e) {
+            return "redirect:/login?success";
+        }
+        return "redirect:/dashboard";
+
     }
 
     @GetMapping("/dashboard")

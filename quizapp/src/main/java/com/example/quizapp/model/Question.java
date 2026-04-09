@@ -25,6 +25,6 @@ public class Question {
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Option> options = new java.util.ArrayList<>();
 
-    @Transient
-    private Integer correctOptionIndex;
+        @Transient
+        private Integer correctOptionIndex;
 }
