@@ -3,54 +3,68 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Refine Manuscript - Admin Archive</title>
+    <title>Refine Manuscript - ${quiz.title}</title>
     <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .question-card-admin {
+            background: rgba(0,0,0,0.02);
+            border: 1px dashed var(--border-paper);
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            transform: rotate(-0.3deg);
+        }
+        .question-card-admin:nth-child(even) {
+            transform: rotate(0.2deg);
+        }
+    </style>
 </head>
 <body>
     <jsp:include page="fragments/admin-navbar.jsp" />
 
-    <div class="container" style="max-width: 950px; margin-top: 60px;">
-        <div style="margin-bottom: 50px;">
-            <div class="badge" style="margin-bottom: 15px;">Royal Scriptorium</div>
-            <h1 class="text-glow" style="font-size: 42px; letter-spacing: -1px;">REFINE MANUSCRIPT</h1>
-            <p style="color: var(--text-secondary); font-style: italic; opacity: 0.8;">"Perfecting the sacred knowledge for those who seek enlightenment."</p>
-        </div>
+    <div class="container" style="max-width: 1000px; margin-top: 40px;">
+        <div class="manuscript-card" style="padding: 80px;">
+            <header style="margin-bottom: 60px; text-align: center;">
+                <span class="badge">Master Revision</span>
+                <h1 class="ink-title" style="font-size: 42px; margin: 15px 0;">Refine Assessment</h1>
+                <p class="handwritten" style="font-size: 24px; opacity: 0.85;">"Update the sacred record with new insights and corrections."</p>
+                <div style="width: 100px; height: 1px; background: var(--border-paper); margin: 30px auto;"></div>
+            </header>
 
-        <div class="card" style="margin-bottom: 100px;">
-            <form action="/admin/quiz/edit/${quiz.id}" method="post">
-                <input type="hidden" name="id" value="${quiz.id}">
-                
-                <div style="margin-bottom: 40px; border-bottom: 1px solid var(--border-gold); padding-bottom: 40px;">
-                    <div style="margin-bottom: 25px;">
-                        <label style="display: block; font-family: 'Cinzel', serif; font-weight: 700; margin-bottom: 12px; color: var(--accent-gold); letter-spacing: 2px; font-size: 12px;">MANUSCRIPT TITLE</label>
-                        <input type="text" name="title" class="form-control" value="${quiz.title}" required>
+            <form action="/admin/quiz/update/${quiz.id}" method="post">
+                <div style="margin-bottom: 50px;">
+                    <div style="margin-bottom: 30px;">
+                        <label style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 900; color: var(--ink-faded); margin-bottom: 15px; display: block; letter-spacing: 2px;">MANUSCRIPT TITLE</label>
+                        <input type="text" name="title" class="form-control" style="font-size: 22px; font-style: italic;" value="${quiz.title}" required>
                     </div>
-                    <div>
-                        <label style="display: block; font-family: 'Cinzel', serif; font-weight: 700; margin-bottom: 12px; color: var(--accent-gold); letter-spacing: 2px; font-size: 12px;">PROLOGUE (DESCRIPTION)</label>
+                    <div style="margin-bottom: 30px;">
+                        <label style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 900; color: var(--ink-faded); margin-bottom: 15px; display: block; letter-spacing: 2px;">CHRONICLE SUMMARY</label>
                         <textarea name="description" class="form-control" rows="3" required>${quiz.description}</textarea>
                     </div>
                 </div>
 
                 <div id="questionsContainer">
-                    <c:forEach var="question" items="${quiz.questions}" varStatus="qStatus">
-                        <div class="card" style="margin-top: 30px; background: rgba(0,0,0,0.2); border-style: dashed;">
-                            <input type="hidden" name="questions[${qStatus.index}].id" value="${question.id}">
+                    <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 40px;">
+                        <h2 class="ink-title" style="font-size: 24px; margin: 0; white-space: nowrap;">Active Inquiry Index</h2>
+                        <div style="height: 1px; flex-grow: 1; background: var(--border-paper);"></div>
+                    </div>
+                    
+                    <c:forEach var="question" items="${quiz.questions}" varStatus="status">
+                        <div class="question-card-admin">
+                            <input type="hidden" name="questions[${status.index}].id" value="${question.id}">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                                <h3 style="margin: 0; font-size: 20px; letter-spacing: 2px;">LESSON #${qStatus.index + 1}</h3>
-                                <button type="button" class="btn" style="padding: 8px 15px; font-size: 11px; background: var(--error-ruby);" onclick="this.parentElement.parentElement.remove()">EXPUNGE</button>
+                                <span style="font-family: 'Cinzel', serif; font-weight: 900; font-size: 13px; color: var(--accent-gold-dark); letter-spacing: 1px;">INQUIRY #${status.index + 1}</span>
                             </div>
                             <div style="margin-bottom: 25px;">
-                                <label style="display: block; font-weight: 700; margin-bottom: 10px; color: var(--text-secondary); font-size: 12px; letter-spacing: 1px;">THE INQUIRY</label>
-                                <input type="text" name="questions[${qStatus.index}].questionText" class="form-control" value="${question.questionText}" required>
+                                <input type="text" name="questions[${status.index}].questionText" class="form-control" style="font-style: italic;" value="${question.questionText}" required>
                             </div>
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                                <c:forEach var="option" items="${question.options}" varStatus="oStatus">
-                                    <div class="option-card" style="cursor: default; padding: 15px;">
-                                        <input type="hidden" name="questions[${qStatus.index}].options[${oStatus.index}].id" value="${option.id}">
-                                        <input type="radio" name="questions[${qStatus.index}].correctOptionIndex" value="${oStatus.index}" ${option.isCorrect ? 'checked' : ''} required>
-                                        <input type="text" name="questions[${qStatus.index}].options[${oStatus.index}].optionText" class="form-control" 
-                                               style="background: transparent; border: none; border-bottom: 1px solid var(--border-gold); padding: 5px; font-size: 14px;" 
-                                               value="${option.optionText}" required>
+                                <c:forEach var="option" items="${question.options}" varStatus="optStatus">
+                                    <div style="position: relative;">
+                                        <input type="hidden" name="questions[${status.index}].options[${optStatus.index}].id" value="${option.id}">
+                                        <input type="text" name="questions[${status.index}].options[${optStatus.index}].optionText" class="form-control" style="padding-left: 50px; font-size: 15px; font-style: italic;" value="${option.optionText}" required>
+                                        <input type="radio" name="questions[${status.index}].correctAnswer" value="${optStatus.index}" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); accent-color: var(--accent-gold-dark);" ${option.isCorrect ? 'checked' : ''} onclick="updateCorrect(${status.index}, ${optStatus.index})">
+                                        <input type="hidden" name="questions[${status.index}].options[${optStatus.index}].isCorrect" value="${option.isCorrect}" id="correct_${status.index}_${optStatus.index}">
                                     </div>
                                 </c:forEach>
                             </div>
@@ -58,45 +72,20 @@
                     </c:forEach>
                 </div>
 
-                <div style="display: flex; gap: 20px; margin-top: 50px;">
-                    <button type="button" class="btn" style="background: rgba(255,255,255,0.03); color: var(--accent-gold); border: 1px solid var(--border-gold);" onclick="addQuestion()">◈ ADD NEW LESSON</button>
-                    <button type="submit" class="btn btn-primary" style="flex-grow: 1;">◈ SEAL REVISED MANUSCRIPT</button>
-                    <a href="/admin/dashboard" class="btn" style="background: transparent; color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.1);">DISCARD CHANGES</a>
+                <div style="display: flex; gap: 30px; margin-top: 60px;">
+                    <a href="/admin/dashboard" class="btn" style="flex: 1; background: rgba(0,0,0,0.03); border: 1px solid var(--border-paper); text-align: center; text-decoration: none;">Abandon Changes</a>
+                    <button type="submit" class="btn btn-primary" style="flex: 2;">Seal All Revisions</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
-        let questionCount = ${quiz.questions.size()};
-
-        function addQuestion() {
-            const container = document.getElementById('questionsContainer');
-            const qDiv = document.createElement('div');
-            qDiv.className = 'card';
-            qDiv.style.marginTop = '30px';
-            qDiv.style.background = 'rgba(0,0,0,0.2)';
-            qDiv.style.borderStyle = 'dashed';
-            qDiv.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                    <h3 style="margin: 0; font-size: 20px; letter-spacing: 2px;">LESSON #${questionCount + 1}</h3>
-                    <button type="button" class="btn" style="padding: 8px 15px; font-size: 11px; background: var(--error-ruby);" onclick="this.parentElement.parentElement.remove()">EXPUNGE</button>
-                </div>
-                <div style="margin-bottom: 25px;">
-                    <label style="display: block; font-weight: 700; margin-bottom: 10px; color: var(--text-secondary); font-size: 12px; letter-spacing: 1px;">THE INQUIRY</label>
-                    <input type="text" name="questions[${questionCount}].questionText" class="form-control" required>
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    ${[0,1,2,3].map(i => `
-                        <div class="option-card" style="cursor: default; padding: 15px;">
-                            <input type="radio" name="questions[${questionCount}].correctOptionIndex" value="${i}" required>
-                            <input type="text" name="questions[${questionCount}].options[${i}].optionText" class="form-control" style="background: transparent; border: none; border-bottom: 1px solid var(--border-gold); padding: 5px; font-size: 14px;" placeholder="Cipher ${String.fromCharCode(65+i)}" required>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-            container.appendChild(qDiv);
-            questionCount++;
+        function updateCorrect(questionIdx, optionIdx) {
+            for(let i=0; i<4; i++) {
+                const el = document.getElementById('correct_' + questionIdx + '_' + i);
+                if(el) el.value = (i === optionIdx) ? 'true' : 'false';
+            }
         }
     </script>
 </body>

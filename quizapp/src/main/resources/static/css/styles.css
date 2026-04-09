@@ -1,102 +1,244 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Spectral:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Great+Vibes&display=swap');
 
 :root {
-    /* Parchment Theme Palette */
-    --bg-parchment: #EAD7B7;
-    --bg-paper-light: #F5E6CC;
-    --card-bg: rgba(255, 248, 220, 0.7);
-    --text-primary: #3E2C1C;
-    --text-secondary: #6B4F3A;
-    --accent-gold: #C8A97E;
-    --accent-hover: #A67C52;
-    --border-soft: rgba(90, 60, 30, 0.15);
-    --error-ruby: #8E2424;
-    --success-leaf: #4A6741;
+    /* Authentic Vintage Manuscript Palette */
+    --base-bg: #E6D3A3;
+    --paper-bg: #F3E9D2;
+    --ink-black: #2B1E12;
+    --ink-faded: #4A3728;
+    --accent-gold: #C6A75E;
+    --accent-gold-dark: #8B6F3D;
+    --wax-red: #8E2424;
+    --border-paper: rgba(90, 60, 30, 0.15);
     
-    --shadow-soft: 0 10px 30px rgba(62, 44, 28, 0.1);
-    --radius-standard: 12px;
+    --shadow-paper: 0 15px 35px rgba(43, 30, 18, 0.2);
+    --shadow-ink: 0.5px 0.5px 1px rgba(0, 0, 0, 0.15);
+    --transition-paper: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
     box-sizing: border-box;
-    transition: all 0.3s ease;
+    transition: var(--transition-paper);
 }
 
 body {
-    font-family: 'Spectral', serif;
-    background-color: var(--bg-parchment);
-    /* Layered parchment texture */
+    font-family: 'Libre Baskerville', serif;
+    background-color: var(--base-bg);
     background-image: 
-        radial-gradient(circle at center, transparent 0%, rgba(90, 60, 30, 0.05) 100%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.15) 100%),
+        url('/images/parchment.png');
+    background-size: cover;
     background-attachment: fixed;
     margin: 0;
     padding: 0;
-    color: var(--text-primary);
-    line-height: 1.7;
+    color: var(--ink-black);
+    line-height: 1.8;
     overflow-x: hidden;
     min-height: 100vh;
 }
 
-/* Texture Overlay */
+/* Subtle Grain Overlay */
 body::after {
     content: "";
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='0.03'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 9999;
 }
 
 h1, h2, h3, h4 {
     font-family: 'Cinzel', serif;
-    color: var(--text-primary);
+    color: var(--ink-black);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
     margin-top: 0;
-    font-weight: 700;
+    text-shadow: var(--shadow-ink);
+}
+
+.handwritten {
+    font-family: 'Dancing Script', cursive;
+    color: var(--accent-gold-dark);
+    font-size: 1.2em;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 0 30px;
+    padding: 60px 40px;
 }
 
-/* Glassmorphism Parchment Navbar */
-.navbar {
-    background: rgba(245, 230, 204, 0.85);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border-soft);
-    padding: 18px 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+/* Authentic Paper Card Styling */
+.card, .manuscript-card {
+    background: var(--paper-bg) url('/images/parchment.png');
+    background-blend-mode: multiply;
+    padding: 60px;
+    margin-bottom: 40px;
+    position: relative;
+    box-shadow: var(--shadow-paper);
+    border: 1px solid var(--border-paper);
+    
+    /* Irregular Torn Edges Effect */
+    clip-path: polygon(
+        0% 2%, 2% 0%, 5% 1%, 10% 0%, 15% 2%, 20% 0%, 25% 1%, 30% 0%, 35% 2%, 40% 0%, 45% 1%, 50% 0%, 55% 2%, 60% 0%, 65% 1%, 70% 0%, 75% 2%, 80% 0%, 85% 1%, 90% 0%, 95% 2%, 98% 0%, 100% 2%,
+        99% 5%, 100% 10%, 98% 15%, 100% 20%, 99% 25%, 100% 30%, 98% 35%, 100% 40%, 99% 45%, 100% 50%, 98% 55%, 100% 60%, 99% 65%, 100% 70%, 98% 75%, 100% 80%, 99% 85%, 100% 90%, 98% 95%, 100% 98%,
+        98% 100%, 95% 99%, 90% 100%, 85% 98%, 80% 100%, 75% 99%, 70% 100%, 65% 98%, 60% 100%, 55% 99%, 50% 100%, 45% 98%, 40% 100%, 35% 99%, 30% 100%, 25% 98%, 20% 100%, 15% 99%, 10% 100%, 5% 98%, 2% 100%, 0% 98%,
+        1% 95%, 0% 90%, 2% 85%, 0% 80%, 1% 75%, 0% 70%, 2% 65%, 0% 60%, 1% 55%, 0% 50%, 2% 45%, 0% 40%, 1% 35%, 0% 30%, 2% 25%, 0% 20%, 1% 15%, 0% 10%, 2% 5%
+    );
+    
+    transform: rotate(-0.5deg); /* Natural imperfect placement */
 }
 
-.navbar-container {
-    display: flex;
-    justify-content: space-between;
+/* Layered Paper Effect */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 5px; left: 5px; right: -5px; bottom: -5px;
+    background: rgba(0,0,0,0.05);
+    z-index: -1;
+    clip-path: inherit;
+    transform: rotate(1deg);
+}
+
+/* Wax Seal Button */
+.btn {
+    font-family: 'Cinzel', serif;
+    padding: 12px 28px;
+    background: var(--accent-gold);
+    color: var(--ink-black);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    display: inline-flex;
     align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 30px;
+    gap: 12px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: visible;
+}
+
+.btn-primary::before {
+    content: '';
+    width: 32px;
+    height: 32px;
+    background: url('/images/wax-seal.png') no-repeat center;
+    background-size: contain;
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+}
+
+.btn:hover {
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 4px 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Minimal Navbar */
+.navbar {
+    padding: 40px 0;
+    border: none;
+    background: transparent;
 }
 
 .navbar-brand {
-    font-family: 'Cinzel', serif;
-    font-size: 26px;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
     font-weight: 900;
-    color: var(--text-primary);
+    color: var(--ink-black);
     text-decoration: none;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
+    font-style: italic;
 }
 
-/* Dropdown Refinement */
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    font-family: 'Cinzel', serif;
+    text-decoration: none;
+    color: var(--ink-black);
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+.nav-link:hover {
+    opacity: 1;
+}
+
+/* Form Styles */
+.form-control {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0,0,0,0.03);
+    border: none;
+    border-bottom: 1px solid var(--border-paper);
+    color: var(--ink-black);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-control:focus {
+    border-bottom-color: var(--accent-gold-dark);
+    background: rgba(0,0,0,0.05);
+}
+
+/* Paper Strip Options */
+.option-card {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--border-paper);
+    padding: 20px 30px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+    transform: rotate(0.2deg);
+}
+
+.option-card:nth-child(even) {
+    transform: rotate(-0.3deg);
+}
+
+.option-card:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: scale(1.01) translateX(5px);
+}
+
+.option-card.selected {
+    border: 1px solid var(--accent-gold-dark);
+    background: var(--paper-bg);
+    box-shadow: 3px 3px 15px rgba(198, 167, 94, 0.2);
+}
+
+.option-badge {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    color: var(--accent-gold-dark);
+}
+
+/* Badge & Flourishes */
+.badge {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    color: var(--accent-gold-dark);
+    margin-bottom: 20px;
+    display: block;
+}
+
+/* Dropdown Sheet */
 .dropdown {
     position: relative;
 }
@@ -104,195 +246,68 @@ h1, h2, h3, h4 {
 .dropdown-menu {
     position: absolute;
     right: 0;
-    top: calc(100% + 15px);
-    background: var(--bg-paper-light);
-    border: 1px solid var(--border-soft);
-    padding: 12px;
-    min-width: 240px;
-    border-radius: var(--radius-standard);
-    box-shadow: 0 15px 40px rgba(62, 44, 28, 0.15);
+    top: 100%;
+    background: var(--paper-bg) url('/images/parchment.png');
+    padding: 20px;
+    border: 1px solid var(--border-paper);
+    box-shadow: 10px 10px 40px rgba(0,0,0,0.2);
+    border-radius: 0;
+    transform: rotate(1deg) translateY(20px);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(10px);
-    z-index: 1001;
+    z-index: 1000;
+    min-width: 220px;
+    transition: var(--transition-paper);
 }
 
 .dropdown-menu.show {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: rotate(0.5deg) translateY(0);
 }
 
 .dropdown-item {
-    color: var(--text-secondary);
-    padding: 12px 18px;
+    font-family: 'Cinzel', serif;
+    padding: 12px 20px;
+    color: var(--ink-black);
     text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 600;
-    font-size: 14px;
-    border-radius: 8px;
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .dropdown-item:hover {
-    background: rgba(200, 169, 126, 0.15);
-    color: var(--text-primary);
+    background: rgba(0,0,0,0.05);
+    color: var(--accent-gold-dark);
 }
 
-/* Soft Paper Cards */
-.card {
-    background: var(--card-bg);
-    backdrop-filter: blur(5px);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-standard);
-    padding: 40px;
-    box-shadow: var(--shadow-soft);
-    position: relative;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 45px rgba(62, 44, 28, 0.12);
-}
-
-/* Elegant Buttons */
-.btn {
-    font-family: 'Cinzel', serif;
-    padding: 14px 28px;
-    background: var(--accent-gold);
-    border: 1px solid rgba(90, 60, 30, 0.1);
-    color: var(--text-primary);
-    cursor: pointer;
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 13px;
-    border-radius: var(--radius-standard);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.btn:hover {
-    background: var(--accent-hover);
-    color: #F5E6CC;
-    transform: scale(1.02);
-    box-shadow: 0 8px 25px rgba(166, 124, 82, 0.3);
-}
-
-/* Form Styling */
-.form-control {
-    width: 100%;
-    padding: 16px;
-    background: rgba(255, 255, 255, 0.4);
-    border: 1px solid var(--border-soft);
-    color: var(--text-primary);
-    font-family: 'Spectral', serif;
-    font-size: 16px;
-    border-radius: 8px;
-}
-
-.form-control:focus {
-    outline: none;
-    border-color: var(--accent-gold);
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 0 15px rgba(200, 169, 126, 0.15);
-}
-
-/* Selection Options */
-.option-card {
-    background: rgba(255, 255, 255, 0.3);
-    border: 1px solid var(--border-soft);
-    padding: 22px;
-    margin-bottom: 18px;
-    cursor: pointer;
+/* Navigation Overrides */
+.navbar-container {
+    max-width: 1100px;
+    margin: 0 auto;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 18px;
-    border-radius: 10px;
+    padding: 0 40px;
 }
 
-.option-card:hover {
-    background: rgba(255, 255, 255, 0.5);
-    border-color: var(--accent-gold);
+/* Utility */
+.ink-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--ink-black);
+    text-transform: none;
+    letter-spacing: normal;
 }
 
-.option-card.selected {
-    background: rgba(200, 169, 126, 0.1);
-    border: 2px solid var(--accent-gold);
+.shadow-text {
+    text-shadow: var(--shadow-ink);
 }
 
-.option-badge {
-    width: 32px;
-    height: 32px;
-    background: var(--bg-parchment);
-    color: var(--text-primary);
+.center-paper {
     display: flex;
-    align-items: center;
     justify-content: center;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    border-radius: 6px;
-}
-
-.selected .option-badge {
-    background: var(--accent-gold);
-    color: white;
-}
-
-/* Badge System */
-.badge {
-    font-family: 'Cinzel', serif;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    padding: 6px 14px;
-    background: rgba(200, 169, 126, 0.12);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-soft);
-    border-radius: 4px;
-}
-
-/* Table Styling */
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-}
-
-th {
-    text-align: left;
-    padding: 20px;
-    font-family: 'Cinzel', serif;
-    color: var(--text-primary);
-    background: rgba(200, 169, 126, 0.1);
-    border-bottom: 2px solid var(--border-soft);
-}
-
-td {
-    padding: 20px;
-    border-bottom: 1px solid var(--border-soft);
-    color: var(--text-secondary);
-}
-
-tr:hover td {
-    background: rgba(255, 255, 255, 0.2);
-}
-
-/* Utilities */
-.text-accent { color: var(--accent-gold); }
-.text-center { text-align: center; }
-.mb-20 { margin-bottom: 20px; }
-.mb-40 { margin-bottom: 40px; }
-
-/* Icon SVG Fix */
-.icon-svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-    flex-shrink: 0;
+    align-items: center;
+    min-height: 80vh;
 }

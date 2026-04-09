@@ -3,106 +3,111 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sacred Trial - ${quiz.title}</title>
+    <title>Scholarly Trial - ${quiz.title}</title>
     <link rel="stylesheet" href="/css/styles.css">
     <style>
-        .premium-scroll {
-            background: #2C1B12;
-            border-left: 15px solid #8B6F3D;
-            border-right: 15px solid #8B6F3D;
-            padding: 50px 70px;
-            margin: 40px 0;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
-            position: relative;
-        }
-        .scroll-cap {
-            position: absolute;
-            height: 24px;
-            left: -15px;
-            right: -15px;
-            background: linear-gradient(90deg, #5D4037, #8B6F3D, #5D4037);
-            border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-        }
-        .cap-top { top: -12px; }
-        .cap-bottom { bottom: -12px; }
-        
         .timer-seal {
-            background: #1A120B;
-            border: 2px solid var(--accent-gold);
-            width: 110px;
-            height: 110px;
+            background: url('/images/parchment.png');
+            background-blend-mode: multiply;
+            background-color: var(--paper-bg);
+            border: 2px solid var(--accent-gold-dark);
+            padding: 25px;
             border-radius: 50%;
+            width: 150px;
+            height: 150px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 30px rgba(212,175,55,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
             position: sticky;
-            top: 100px;
+            top: 120px;
+            margin-top: 50px;
+            transform: rotate(5deg);
+        }
+        
+        .timer-seal::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 60px;
+            background: rgba(142, 36, 36, 0.1);
+            border: 1px dashed var(--wax-red);
+            z-index: -1;
+        }
+
+        .scroll-flourish {
+            font-size: 40px;
+            color: var(--accent-gold-dark);
+            opacity: 0.3;
+            margin-bottom: 20px;
+            display: block;
         }
     </style>
 </head>
 <body>
     <jsp:include page="fragments/navbar.jsp" />
 
-    <div class="container" style="max-width: 1000px; margin-top: 60px; display: flex; gap: 40px; align-items: flex-start;">
+    <div class="container" style="max-width: 1200px; margin-top: 40px; display: flex; gap: 80px; align-items: flex-start;">
         <div style="flex-grow: 1;">
             <div style="margin-bottom: 50px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-                    <div class="badge" id="counter">LESSON I OF ${quiz.questions.size()}</div>
-                    <div style="font-family: 'Cinzel', serif; color: var(--text-secondary); letter-spacing: 2px; font-size: 13px;">SACRED TRIAL: ${quiz.title}</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <span class="badge" id="counter">Question 1 of ${quiz.questions.size()}</span>
+                    <div class="handwritten" style="font-size: 24px;">Examine: ${quiz.title}</div>
                 </div>
-                <div class="progress-bar" style="height: 4px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.1);">
-                    <div class="progress-fill text-glow" id="progress" style="width: 5%; background: var(--accent-gold); box-shadow: 0 0 15px var(--accent-gold);"></div>
+                <div style="height: 2px; background: var(--border-paper); position: relative; overflow: hidden;">
+                    <div id="progress" style="height: 100%; background: var(--accent-gold-dark); width: 5%; transition: width 0.8s ease;"></div>
                 </div>
             </div>
 
             <form action="/user/quiz/submit/${quiz.id}" method="post" id="quizForm">
                 <c:forEach var="question" items="${quiz.questions}" varStatus="status">
                     <div class="question-step" id="step-${status.index}" style="display: ${status.index == 0 ? 'block' : 'none'};">
-                        <div class="premium-scroll">
-                            <div class="scroll-cap cap-top"></div>
-                            <h2 class="text-glow" style="font-size: 30px; line-height: 1.4; margin-bottom: 0; color: var(--text-primary); text-align: center; font-family: 'Spectral', serif; font-weight: 500; font-style: italic; text-transform: none; letter-spacing: 0;">
+                        <div class="manuscript-card" style="padding: 80px; text-align: center; margin-bottom: 40px;">
+                            <span class="scroll-flourish">❦</span>
+                            <h2 style="font-size: 36px; line-height: 1.5; margin: 0; color: var(--ink-black); font-family: 'Libre Baskerville', serif; font-weight: 400; font-style: italic; text-transform: none; letter-spacing: 0;">
                                 "${question.questionText}"
                             </h2>
-                            <div class="scroll-cap cap-bottom"></div>
+                            <div style="margin-top: 40px;" class="handwritten">Consider your choice wisely...</div>
                         </div>
                         
-                        <div class="options-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="options-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
                             <c:forEach var="option" items="${question.options}" varStatus="optStatus">
-                                <label class="option-card" onclick="selectOption(this, ${status.index})">
+                                <label class="option-card" onclick="selectOption(this, ${status.index})" style="min-height: 80px; padding: 25px 40px;">
                                     <input type="radio" name="question_${question.id}" value="${option.id}" required 
                                            style="display: none;">
-                                    <div class="option-badge">
-                                        ${optStatus.index == 0 ? 'A' : optStatus.index == 1 ? 'B' : optStatus.index == 2 ? 'C' : 'D'}
+                                    <div class="option-badge" style="margin-right: 20px;">
+                                        ${optStatus.index == 0 ? 'Ⅰ' : optStatus.index == 1 ? 'Ⅱ' : optStatus.index == 2 ? 'Ⅲ' : 'Ⅳ'}
                                     </div>
-                                    <span style="font-size: 17px; font-weight: 600; color: var(--text-primary);">${option.optionText}</span>
+                                    <span style="font-size: 19px; font-weight: 500; font-style: italic; color: var(--ink-black);">${option.optionText}</span>
                                 </label>
                             </c:forEach>
                         </div>
                     </div>
                 </c:forEach>
 
-                <div style="display: flex; gap: 20px; margin-top: 60px; margin-bottom: 80px;">
-                    <button type="button" id="prevBtn" class="btn" style="flex: 1; display: none; background: rgba(255,255,255,0.05); color: var(--text-secondary); border: 1px solid var(--border-gold);" onclick="changeQuestion(-1)">PREVIOUS</button>
-                    <div style="flex: 2; display: flex; gap: 20px;">
-                        <button type="button" id="nextBtn" class="btn btn-primary" style="flex: 1;" onclick="changeQuestion(1)">NEXT STEP</button>
-                        <button type="submit" id="submitBtn" class="btn btn-primary" style="flex: 1; display: none; background: var(--gold-gradient);">SEAL AND SUBMIT</button>
+                <div style="display: flex; gap: 30px; margin-top: 60px; margin-bottom: 100px;">
+                    <button type="button" id="prevBtn" class="btn" style="flex: 1; display: none; background: rgba(0,0,0,0.03); border: 1px solid var(--border-paper);" onclick="changeQuestion(-1)">Previous Query</button>
+                    <div style="flex: 2; display: flex; gap: 30px;">
+                        <button type="button" id="nextBtn" class="btn btn-primary" style="flex: 1;" onclick="changeQuestion(1)">Next Query</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary" style="flex: 1; display: none; background: var(--wax-red); color: white;">Submit Manuscript</button>
                     </div>
                 </div>
             </form>
         </div>
 
         <div class="timer-seal">
-            <span style="font-family: 'Cinzel', serif; font-size: 11px; color: var(--accent-gold); letter-spacing: 2px;">TIME</span>
-            <span id="time" style="font-size: 24px; font-weight: 900; color: var(--text-primary); font-family: 'Spectral', serif;">10:00</span>
-            <div style="width: 30px; height: 1px; background: var(--accent-gold); margin: 5px 0;"></div>
-            <span style="font-family: 'Cinzel', serif; font-size: 9px; color: var(--text-secondary);">REMAINING</span>
+            <span style="font-family: 'Cinzel', serif; font-size: 10px; color: var(--ink-faded); letter-spacing: 2px; font-weight: 800;">Sand Glass</span>
+            <span id="time" class="handwritten" style="font-size: 42px; color: var(--ink-black); margin: 5px 0;">10:00</span>
+            <div style="width: 30px; height: 1px; background: var(--accent-gold-dark); margin-bottom: 5px;"></div>
+            <span style="font-size: 9px; font-family: 'Cinzel', serif; color: var(--ink-faded); letter-spacing: 1px;">Remaining</span>
         </div>
     </div>
 
-    <div id="errorBanner" class="alert" style="position: fixed; top: 30px; left: 50%; transform: translateX(-50%); z-index: 9999; display: none; background: #8E2424; color: white; padding: 15px 30px; border: 1px solid var(--accent-gold); font-family: 'Cinzel', serif; letter-spacing: 1px;">
+    <div id="errorBanner" style="position: fixed; top: 40px; left: 50%; transform: translateX(-50%); z-index: 9999; display: none; background: var(--wax-red); color: white; padding: 18px 45px; border-radius: 0; font-family: 'Cinzel', serif; font-weight: 800; box-shadow: 0 15px 40px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); transform: rotate(-1deg);">
         <span id="errorMessage"></span>
     </div>
 
@@ -118,7 +123,7 @@
         }
 
         function selectOption(label, questionIndex) {
-            const container = label.closest('.options-container');
+            const container = label.closest('.options-grid');
             container.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
             label.classList.add('selected');
             label.querySelector('input[type="radio"]').checked = true;
@@ -131,7 +136,7 @@
                 let answered = false;
                 for(let r of radios) if(r.checked) answered = true;
                 if(!answered) {
-                    showError('PLEASE SELECT AN ANSWER TO CONTINUE.');
+                    showError('SELECT A PATH TO REVEAL THE NEXT TRUTH.');
                     return;
                 }
             }
@@ -153,7 +158,7 @@
             }
             const progress = ((currentStep + 1) / totalSteps) * 100;
             document.getElementById('progress').style.width = progress + '%';
-            document.getElementById('counter').innerText = 'LESSON ' + (currentStep + 1) + ' OF ' + totalSteps;
+            document.getElementById('counter').innerText = 'Question ' + (currentStep + 1) + ' of ' + totalSteps;
         }
 
         updateUI();
@@ -162,7 +167,7 @@
         const countdown = setInterval(() => {
             if (timeLeft <= 0) {
                 clearInterval(countdown);
-                showError("TIME EXPIRED. SUBMITTING ARCHIVE...");
+                showError("THE SANDS OF TIME HAVE RUN OUT.");
                 setTimeout(() => { document.getElementById('quizForm').submit(); }, 2000);
             } else {
                 let m = Math.floor(timeLeft / 60);

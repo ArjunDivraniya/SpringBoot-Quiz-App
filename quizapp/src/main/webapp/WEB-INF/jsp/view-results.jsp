@@ -3,48 +3,57 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Great Archive - Results Ledger</title>
+    <title>Global Chronicles - Archive Master</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
     <jsp:include page="fragments/admin-navbar.jsp" />
 
-    <div class="container" style="margin-top: 60px;">
-        <div style="margin-bottom: 80px;">
-            <div class="badge" style="margin-bottom: 20px;">Master Access: Archives</div>
-            <h1 class="text-glow" style="font-size: 52px; margin-bottom: 12px; letter-spacing: -2px;">Chronicle of Seekers</h1>
-            <p style="color: var(--text-secondary); font-size: 18px; font-style: italic; opacity: 0.8;">"An exhaustive record of all trials and achievements within this sanctuary."</p>
-        </div>
+    <div class="container" style="margin-top: 40px;">
+        <header style="margin-bottom: 60px;">
+            <span class="badge">Institutional Archives</span>
+            <h1 class="ink-title" style="font-size: 56px; margin: 10px 0;">Official Ledger of Mastery</h1>
+            <p class="handwritten" style="font-size: 26px; opacity: 0.9;">"Chronology of all scholarly deeds performed within the Academy."</p>
+            <div style="width: 100%; height: 1px; background: var(--border-paper); margin-top: 40px;"></div>
+        </header>
 
-        <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 100px; border: 1px solid var(--border-gold);">
+        <div class="manuscript-card" style="padding: 0; overflow: hidden; transform: rotate(0.2deg);">
             <table style="width: 100%; border-collapse: collapse;">
-                <thead style="background: rgba(0,0,0,0.5); color: var(--accent-gold);">
-                    <tr>
-                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 13px;">SCHOLAR IDENTIFIER</th>
-                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 13px;">MANUSCRIPT TITLE</th>
-                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 13px;">MASTERY ATTAINED</th>
-                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 13px;">CHRONICLE DATE</th>
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--border-paper); background: rgba(0,0,0,0.02);">
+                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; font-size: 11px; color: var(--ink-faded); letter-spacing: 2px;">Scholar</th>
+                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; font-size: 11px; color: var(--ink-faded); letter-spacing: 2px;">Manuscript Path</th>
+                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; font-size: 11px; color: var(--ink-faded); letter-spacing: 2px;">Level of Mastery</th>
+                        <th style="padding: 25px; text-align: left; font-family: 'Cinzel', serif; font-size: 11px; color: var(--ink-faded); letter-spacing: 2px;">Date of Inscription</th>
                     </tr>
                 </thead>
-                <tbody style="color: var(--text-primary);">
+                <tbody>
                     <c:forEach var="result" items="${results}">
-                        <tr style="border-top: 1px solid rgba(212,175,55,0.1);">
-                            <td style="padding: 25px; font-weight: 700; color: var(--accent-gold); font-family: 'Cinzel', serif;">${result.user.username}</td>
-                            <td style="padding: 25px; opacity: 0.9;">${result.quiz.title}</td>
+                        <tr style="border-bottom: 1px dotted var(--border-paper);">
                             <td style="padding: 25px;">
                                 <div style="display: flex; align-items: center; gap: 15px;">
-                                    <div style="flex-grow: 1; height: 3px; background: rgba(255,255,255,0.05); max-width: 120px;">
-                                        <div class="text-glow" style="height: 100%; background: var(--accent-gold); width: ${result.score * 100 / result.quiz.questions.size()}%"></div>
+                                    <div class="handwritten" style="font-size: 26px; color: var(--ink-black); line-height: 1;">
+                                        ${result.user.username}
                                     </div>
-                                    <span style="font-weight: 900; color: var(--accent-gold); font-family: 'Cinzel', serif; font-size: 14px;">${result.score} / ${result.quiz.questions.size()}</span>
                                 </div>
                             </td>
-                            <td style="padding: 25px; color: var(--text-secondary); opacity: 0.7; font-size: 13px;">${result.attemptedAt}</td>
+                            <td style="padding: 25px; font-weight: 700; color: var(--ink-black); font-style: italic;">${result.quiz.title}</td>
+                            <td style="padding: 25px;">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <div style="flex-grow: 1; height: 3px; background: rgba(0,0,0,0.05); max-width: 120px; overflow: hidden;">
+                                        <div style="height: 100%; background: var(--accent-gold-dark); width: ${result.score * 100 / result.quiz.questions.size()}%"></div>
+                                    </div>
+                                    <span class="handwritten" style="font-size: 22px;">${result.score}/${result.quiz.questions.size()}</span>
+                                </div>
+                            </td>
+                            <td style="padding: 25px; color: var(--ink-faded); font-size: 14px; font-style: italic;">${result.attemptedAt}</td>
                         </tr>
                     </c:forEach>
                     <c:if test="${empty results}">
                         <tr>
-                            <td colspan="4" style="padding: 100px; text-align: center; font-style: italic; color: var(--text-secondary); opacity: 0.5;"> No seeker has completed a trial worthy of chronicling yet. </td>
+                            <td colspan="4" style="text-align: center; padding: 100px;">
+                                <p class="handwritten" style="font-size: 24px; color: var(--ink-faded);">"No deeds have been chronicled in the ledger thus far."</p>
+                            </td>
                         </tr>
                     </c:if>
                 </tbody>
@@ -52,8 +61,8 @@
         </div>
     </div>
 
-    <footer style="margin-top: 100px; padding: 40px 0; text-align: center; border-top: 1px solid var(--border-gold); opacity: 0.3;">
-        <p style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--accent-gold);">ARCHIVE ACCESS RESTRICTED • LEVEL 7 PROTOCOL</p>
+    <footer style="margin-top: 100px; padding: 60px 0; text-align: center; opacity: 0.6;">
+        <p style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 5px; color: var(--ink-faded);">MASTER ARCHIVE • CLEARANCE ALPHA • MMXIV</p>
     </footer>
 </body>
 </html>

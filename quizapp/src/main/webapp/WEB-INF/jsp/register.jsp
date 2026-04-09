@@ -3,47 +3,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Enroll - Ancient Library Archive</title>
+    <title>Academy Enrollment - Heritage Manuscripts</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh;">
-    <div class="container" style="max-width: 500px;">
-        <div style="text-align: center; margin-bottom: 50px;">
-            <div class="gold-pulse" style="margin-bottom: 20px;">
-                <svg class="icon-svg icon-gold" style="width: 70px; height: 70px;" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-            </div>
-            <h1 class="text-glow" style="font-size: 32px; letter-spacing: 5px;">SCHOLAR ENROLLMENT</h1>
-            <p style="color: var(--text-secondary); font-style: italic; font-size: 15px;">"Your journey into the grand ledger begins here."</p>
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 40px;">
+    <div class="container" style="max-width: 620px; padding: 0;">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span class="badge">Scholarly Enrollment</span>
+            <h1 class="ink-title" style="font-size: 48px; margin: 10px 0;">New Admission</h1>
+            <p class="handwritten" style="font-size: 24px; opacity: 0.8;">"Begin your ascent through the ranks of knowledge."</p>
         </div>
 
-        <div class="card">
+        <div class="manuscript-card">
             <c:if test="${not empty error}">
-                <div class="alert" style="background: rgba(142, 36, 36, 0.1); border: 1px solid var(--error-ruby); color: #FFCDD2; padding: 15px; margin-bottom: 25px; font-size: 14px; text-align: center; font-family: 'Cinzel', serif;">
-                    ⚠️ ${error}
+                <div style="background: rgba(142, 36, 36, 0.05); border-left: 4px solid var(--wax-red); color: var(--wax-red); padding: 20px; margin-bottom: 40px; font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700;">
+                    ⚠️ ENROLLMENT ERROR: ${error}
                 </div>
             </c:if>
 
             <form action="/register" method="post">
                 <div style="margin-bottom: 25px;">
-                    <label style="display: block; font-family: 'Cinzel', serif; font-weight: 700; margin-bottom: 12px; font-size: 11px; color: var(--accent-gold); letter-spacing: 2px;">IDENTIFIER (USERNAME)</label>
-                    <input type="text" name="username" class="form-control" placeholder="Unique Designation" required>
+                    <label style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 800; color: var(--ink-faded); margin-bottom: 12px; display: block; letter-spacing: 2px;">UNIQUE IDENTIFIER</label>
+                    <input type="text" name="username" class="form-control" placeholder="Choose your designation..." required>
                 </div>
                 <div style="margin-bottom: 25px;">
-                    <label style="display: block; font-family: 'Cinzel', serif; font-weight: 700; margin-bottom: 12px; font-size: 11px; color: var(--accent-gold); letter-spacing: 2px;">CIPHER (PASSWORD)</label>
-                    <input type="password" name="password" class="form-control" placeholder="Keep it secret" required>
+                    <label style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 800; color: var(--ink-faded); margin-bottom: 12px; display: block; letter-spacing: 2px;">SECRET PHRASE</label>
+                    <input type="password" name="password" class="form-control" placeholder="A secure key..." required>
                 </div>
-                <div style="margin-bottom: 35px;">
-                    <label style="display: block; font-family: 'Cinzel', serif; font-weight: 700; margin-bottom: 12px; font-size: 11px; color: var(--accent-gold); letter-spacing: 2px;">RANK (ROLE)</label>
-                    <select name="role" class="form-control" required style="cursor: pointer;">
-                        <option value="USER">📖 KNOWLEDGE SEEKER</option>
-                        <option value="ADMIN">📜 ARCHIVE MASTER</option>
-                    </select>
+                <div style="margin-bottom: 45px;">
+                    <label style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 800; color: var(--ink-faded); margin-bottom: 12px; display: block; letter-spacing: 2px;">SCHOLARLY RANK</label>
+                    <div style="position: relative;">
+                        <select name="role" class="form-control" required style="cursor: pointer; appearance: none; padding-right: 40px;">
+                            <option value="USER">🎓 KNOWLEDGE SEEKER</option>
+                            <option value="ADMIN">📜 ARCHIVE MASTER</option>
+                        </select>
+                        <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ink-faded);">▼</div>
+                    </div>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">ENROLL IN ARCHIVE</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 20px; font-size: 15px;">Enroll In Academy</button>
             </form>
 
-            <div style="text-align: center; margin-top: 40px; border-top: 1px solid var(--border-gold); padding-top: 30px;">
-                <p style="color: var(--text-secondary); font-size: 14px; letter-spacing: 1px;">ALREADY ENROLLED? <a href="/login" style="color: var(--accent-gold); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--accent-gold);">RETURN TO ENTRY</a></p>
+            <div style="text-align: center; margin-top: 50px; border-top: 1px solid var(--border-paper); padding-top: 40px;">
+                <p style="font-family: 'Libre Baskerville', serif; font-size: 14px; font-style: italic;">
+                    Already listed in our records? 
+                    <a href="/login" class="handwritten" style="color: var(--accent-gold-dark); font-size: 22px; text-decoration: none; margin-left: 10px;">Return to Entrance</a>
+                </p>
             </div>
         </div>
     </div>
