@@ -1,40 +1,26 @@
-HELP.md
+# Spring Boot Standard Ignores
 target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/resources/archetype-resources/**
+!**/src/test/resources/archetype-resources/**
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
+# IDE Ignores
+.idea/
 .vscode/
+*.iml
+*.iws
+*.ipr
+.settings/
+.classpath
+.project
+.nb-configuration.xml
 
-### Secrets and Credentials ###
-src/main/resources/application.properties
-.env
-*.credentials
-*.secret
-*.key
+# Local Configuration (Secrets)
+src/main/resources/application-local.properties
+
+# Build/Log Ignores
+*.log
+build_output.txt
+mvnw
+mvnw.cmd
+.mvn/
